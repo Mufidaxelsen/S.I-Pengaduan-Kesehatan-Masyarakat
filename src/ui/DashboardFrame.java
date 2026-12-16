@@ -6,6 +6,8 @@ import model.User;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
+import ui.TindakLanjutPanel;
+import ui.LaporanPanel;
 
 public class DashboardFrame extends JFrame {
     private final User currentUser;
@@ -100,8 +102,9 @@ public class DashboardFrame extends JFrame {
             // Event Listener Khusus Petugas (Integrasi ke Panel Teman Satu Tim)
             btnMasterKategori.addActionListener(e -> gantiHalaman("Form CRUD Master Kategori (Tugas Anggota 3)"));
             btnMasterFaskes.addActionListener(e -> gantiHalaman("Form CRUD Master Fasilitas Kesehatan (Tugas Anggota 3)"));
-            btnTindakLanjut.addActionListener(e -> gantiHalaman("Form Tindak Lanjut Petugas (Tugas Anggota 4)"));
-        }
+            btnTindakLanjut.addActionListener(e ->
+                setContent(new TindakLanjutPanel())
+            );
 
         sidebar.add(btnLaporan);
 
