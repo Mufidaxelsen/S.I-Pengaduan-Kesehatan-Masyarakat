@@ -1,6 +1,6 @@
 package dao;
 
-import database.DatabaseConnection;
+import util.DatabaseConnection;
 import model.FasilitasKesehatan;
 
 import java.sql.Connection;
