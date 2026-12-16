@@ -118,15 +118,13 @@ public class DashboardFrame extends JFrame {
         tampilkanBeranda();
 
         // Event Listener Menu Umum
-        btnBeranda.addActionListener(e -> tampilkanBeranda());
-        btnPengaduan.addActionListener(e -> {
-            // Nanti diganti dengan: setContent(new PengaduanPanel(currentUser));
-            gantiHalaman("Form CRUD & Pencarian Pengaduan (Tugas Anggota 2)");
-        });
-        btnLaporan.addActionListener(e -> {
-            // Nanti diganti dengan: setContent(new LaporanPanel());
-            gantiHalaman("Form Laporan JOIN 5 Tabel & Filter (Tugas Anggota 4)");
-        });
+            btnBeranda.addActionListener(e -> tampilkanBeranda());
+            btnPengaduan.addActionListener(e ->
+                setContent(new PengaduanPanel(currentUser))
+            );
+            btnLaporan.addActionListener(e ->
+                setContent(new LaporanPanel())
+            );
 
         add(topBar, BorderLayout.NORTH);
         add(sidebar, BorderLayout.WEST);
