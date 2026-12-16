@@ -31,8 +31,10 @@ public class UserDAO {
                     // Runtime Polymorphism: instansiasi subclass sesuai role dari database
                     if ("PETUGAS".equalsIgnoreCase(role)) {
                         return new PetugasKesehatan(id, uname, pass, nama);
-                    } else {
+                    } else if ("MASYARAKAT".equalsIgnoreCase(role)) {
                         return new Masyarakat(id, uname, pass, nama);
+                    } else {
+                        return null;
                     }
                 }
             }
