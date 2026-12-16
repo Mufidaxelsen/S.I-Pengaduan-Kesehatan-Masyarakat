@@ -1,7 +1,7 @@
 
 package dao;
 
-import database.DatabaseConnection;
+import util.DatabaseConnection;
 import model.KategoriPengaduan;
 
 import java.sql.Connection;
