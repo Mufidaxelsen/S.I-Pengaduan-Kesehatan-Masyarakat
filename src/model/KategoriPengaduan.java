@@ -1,17 +1,18 @@
+
 package model;
 
 public class KategoriPengaduan {
 
     private int idKategori;
     private String namaKategori;
-    private String deskripsi;
+    private String tingkatUrgensi;
 
     public KategoriPengaduan() {
     }
 
-    public KategoriPengaduan(String namaKategori, String deskripsi) {
+    public KategoriPengaduan(String namaKategori, String tingkatUrgensi) {
         this.namaKategori = namaKategori;
-        this.deskripsi = deskripsi;
+        this.tingkatUrgensi = tingkatUrgensi;
     }
 
     public int getIdKategori() {
@@ -30,12 +31,12 @@ public class KategoriPengaduan {
         this.namaKategori = namaKategori;
     }
 
-    public String getDeskripsi() {
-        return deskripsi;
+    public String getTingkatUrgensi() {
+        return tingkatUrgensi;
     }
 
-    public void setDeskripsi(String deskripsi) {
-        this.deskripsi = deskripsi;
+    public void setTingkatUrgensi(String tingkatUrgensi) {
+        this.tingkatUrgensi = tingkatUrgensi;
     }
 
     @Override
