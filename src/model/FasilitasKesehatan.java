@@ -2,20 +2,24 @@
 package model;
 
 public class FasilitasKesehatan {
-
     private int idFaskes;
     private String namaFaskes;
+    private String jenisFaskes;
+    private String alamat;
 
-    // Konstruktor kosong
     public FasilitasKesehatan() {
     }
 
-    // Konstruktor dengan parameter
     public FasilitasKesehatan(String namaFaskes) {
         this.namaFaskes = namaFaskes;
     }
 
-    // Getter dan Setter
+    public FasilitasKesehatan(String namaFaskes, String jenisFaskes, String alamat) {
+        this.namaFaskes = namaFaskes;
+        this.jenisFaskes = jenisFaskes;
+        this.alamat = alamat;
+    }
+
     public int getIdFaskes() {
         return idFaskes;
     }
@@ -30,6 +34,22 @@ public class FasilitasKesehatan {
 
     public void setNamaFaskes(String namaFaskes) {
         this.namaFaskes = namaFaskes;
+    }
+
+    public String getJenisFaskes() {
+        return jenisFaskes;
+    }
+
+    public void setJenisFaskes(String jenisFaskes) {
+        this.jenisFaskes = jenisFaskes;
+    }
+
+    public String getAlamat() {
+        return alamat;
+    }
+
+    public void setAlamat(String alamat) {
+        this.alamat = alamat;
     }
 
     @Override
