@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<project name="Sistem_Layanan_Masyarakat_Puskesmas" database="PostgreSQL" id="5b4088c9-40a0-4198-a6dc-4d67a5cc5217" >
+	<schema name="public" >
+		<table name="fasilitas_kesehatan" prior="fasilitas_kesehata" >
+			<column name="id_faskes" type="serial" mandatory="y" />
+			<column name="nama_faskes" type="varchar" length="100" mandatory="y" />
+			<column name="jenis_faskes" type="varchar" length="50" mandatory="y" />
+			<column name="alamat" type="text" />
+			<index name="pk_fasilitas_kesehatan" unique="PRIMARY_KEY" >
+				<column name="id_faskes" />
+			</index>
+		</table>
+		<table name="kategori_pengaduan" prior="kategori_pengad" >
+			<column name="id_kategori" type="serial" mandatory="y" />
+			<column name="nama_kategori" type="varchar" length="100" mandatory="y" />
+			<column name="tingkat_urgensi" type="varchar" length="255" mandatory="y" />
+			<index name="pk_kategori_pengaduan" unique="PRIMARY_KEY" >
+				<column name="id_kategori" />
+			</index>
+			<constraint name="chk_kategori_tingkat_urgensi" >
+				<string><![CDATA[tingkat_urgensi IN ('RENDAH', 'SEDANG', 'TINGGI')
+]]></string>
+			</constraint>
+		</table>
+		<table name="pengaduan" prior="pengadu" >
+			<column name="id_pengaduan" type="serial" mandatory="y" />
+			<column name="id_user" type="integer" mandatory="y" />
+			<column name="id_kategori" type="integer" mandatory="y" />
+			<column name="id_faskes" type="integer" mandatory="y" />
+			<column name="judul_laporan" type="varchar" length="150" />
+			<column name="deskripsi" type="text" mandatory="y" />
+			<column name="tanggal_lapor" prior="tanggal_laporan" type="date" mandatory="y" />
+			<column name="status" type="varchar" length="20" />
+			<index name="pk_pengaduan" unique="PRIMARY_KEY" >
+				<column name="id_pengaduan" />
+			</index>
+			<index name="unq_pengaduan_id_user" unique="UNIQUE_KEY" >
+				<column name="id_user" />
+			</index>
+			<constraint name="chk_pengaduan_status" >
+				<string><![CDATA[status IN ('MENUNGGU', 'DIPROSES', 'SELESAI')
+]]></string>
+			</constraint>
+			<fk name="fk_pengaduan_users" to_schema="public" to_table="users" >
+				<fk_column name="id_user" pk="id_users" />
+			</fk>
+			<fk name="fk_pengaduan_kategori_pengaduan" to_schema="public" to_table="kategori_pengaduan" >
+				<fk_column name="id_kategori" pk="id_kategori" />
+			</fk>
+			<fk name="fk_pengaduan_fasilitas_kesehatan" to_schema="public" to_table="fasilitas_kesehatan" >
+				<fk_column name="id_faskes" pk="id_faskes" />
+			</fk>
+		</table>
+		<table name="tindak_lanjut" prior="tindak_lanju" >
+			<column name="id_tindak_lanjut" type="serial" mandatory="y" />
+			<column name="id_pengaduan" type="integer" mandatory="y" />
+			<column name="id_petugas" type="integer" mandatory="y" />
+			<column name="catatan_penanganan" type="text" mandatory="y" />
+			<column name="tanggal_tindak_lanjut" type="date" mandatory="y" />
+			<index name="pk_tindak_lanjut" unique="PRIMARY_KEY" >
+				<column name="id_tindak_lanjut" />
+			</index>
+			<fk name="fk_tindak_lanjut_pengaduan" to_schema="public" to_table="pengaduan" >
+				<fk_column name="id_pengaduan" pk="id_pengaduan" />
+			</fk>
+			<fk name="fk_tindak_lanjut_users" to_schema="public" to_table="users" >
+				<fk_column name="id_petugas" pk="id_users" />
+			</fk>
+		</table>
+		<table name="users" prior="us" >
+			<column name="id_users" type="serial" mandatory="y" />
+			<column name="username" type="varchar" length="100" mandatory="y" />
+			<column name="password" type="varchar" length="100" mandatory="y" />
+			<column name="nama_lengkap" type="varchar" length="100" mandatory="y" />
+			<column name="role" type="varchar" length="20" mandatory="y" />
+			<index name="pk_users" unique="PRIMARY_KEY" >
+				<column name="id_users" />
+			</index>
+			<index name="unq_users" unique="UNIQUE_KEY" >
+				<column name="username" />
+			</index>
+			<constraint name="chk_users_role" >
+				<string><![CDATA[role IN ('MASYARAKAT', 'PETUGAS')
+]]></string>
+			</constraint>
+		</table>
+	</schema>
+	<diagram_group name="Default" id="3c84f4f4-762e-4577-b6a1-0b7a5bb88856" >
+		<diagram name="Default Diagram" id="87531750-b9cc-4583-a3d0-9e3bd68ab25c" show_relation="columns" >
+			<entity schema="public" name="fasilitas_kesehatan" color="C1D8EE" x="703" y="209" />
+			<entity schema="public" name="kategori_pengaduan" color="C1D8EE" x="475" y="209" />
+			<entity schema="public" name="pengaduan" color="C1D8EE" x="475" y="418" />
+			<entity schema="public" name="tindak_lanjut" color="C1D8EE" x="228" y="532" />
+			<entity schema="public" name="users" color="C1D8EE" x="247" y="190" />
+			<callout x="57" y="57" pointer="Round" >
+				<comment><![CDATA[- Right-click the diagram to create new tables. 
+- Double-click table headers to edit. 
+- Get a better understanding of the schema by creating multiple diagrams.
+- Save the design to the model file, and deploy from 'Schema / Create into the database'.]]></comment>
+			</callout>
+		</diagram>
+	</diagram_group>
+</project>
